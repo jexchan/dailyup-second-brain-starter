@@ -1,24 +1,26 @@
 ---
 name: today
-description: Generate today's prioritized plan based on daily notes, tasks, and current priorities. Use this skill whenever the user asks for today's plan, what to do today, daily priorities, planning the day, or wants a summary of today's focus areas. This skill integrates with the vault's task system and project next actions.
+description: >-
+  生成基于当前上下文的今日优先计划（Today's Plan）：整合独立任务、项目任务、当前优先级与 Daily Note，输出 Top 3 优先事项与时间安排。
+  当用户要求今日计划/今日安排/今日重点、“今天做什么”、需要今日聚焦概要，或提到 daily plan / today's plan / what to do today 时触发。
 ---
 
 # Today: Daily Plan Generator
 
-生成基于当前上下文的今日优先计划。这个技能整合 Daily Note、独立任务和项目下一步，输出一个清晰的今日行动计划。
+生成基于当前上下文的今日优先计划。这个技能整合独立任务、项目任务、当前优先级和 Daily Note，输出一个清晰的今日行动计划。
 
 ---
 
 ## 任务流向理解
 
 ```
-新任务 → Inbox（快速捕获）
-           ↓ 处理
-       Tasks.md（独立任务）或 Project.md（项目任务）
-           ↓ 挑选
-       Daily Note / 今日重点（今日承诺）
-           ↓ 执行
-       Daily Note / 今日记录 + 回到来源更新状态
+新想法/任务 → Inbox（待分类）
+                ↓ 归位
+       Tasks 或项目正式任务源
+                ↓ 选择
+        Daily Note/今日重点
+                ↓ 执行
+ Daily Note/今日记录 + 回到来源更新状态
 ```
 
 ---
@@ -36,10 +38,10 @@ description: Generate today's prioritized plan based on daily notes, tasks, and 
 
 ### Step 2: 读取任务管理文件
 
-1. **06_Tasks/Tasks.md** — 获取非项目任务的“下一步”和“等待”
-2. **06_Tasks/Inbox.md** — 检查尚未分类的新任务
+1. **06_Tasks/Tasks.md** — 获取非项目的“下一步”和“等待”
+2. **06_Tasks/Inbox.md** — 只识别尚未分类、需要处理的任务
 
-> 注意：Inbox 是快速捕获入口，每日应清空。里面的任务需要处理后移走。
+> Inbox 不是候选任务清单。不要在任务尚未归位前直接把它选为今日重点；先判断应进入 Tasks 还是项目。
 
 ### Step 3: 读取今日 Daily Note
 
@@ -49,23 +51,26 @@ description: Generate today's prioritized plan based on daily notes, tasks, and 
 
 提取：
 - `今日重点`（如果有）
-- `今日记录`（如果有）
-- `一句话总结`（如果有）
+- `今日记录`中的进展、问题和决定（如果有）
 
-### Step 4: 扫描项目下一步
+### Step 4: 扫描项目任务源
 
-使用 Glob 工具查找 `03_Projects/*/Project.md`，读取各项目主页中的“当前状态”“下一步”和“Backlog”，提取待推进事项。
+先识别活跃项目，再读取项目正式任务源：
+
+- 以各项目 `Project.md` 中的“下一步”和 `Backlog` 为正式任务源
+- `20_Archive/Project_Migrations/` 中的旧任务文件不作为当前状态
 
 优先关注：
-- `下一步`中的 1～3 个当前动作
-- `当前状态`中的截止日期与阻塞
-- 与 `Current_Priorities` 中项目相关的任务
+- `Project.md / 下一步`
+- 与 `Current_Priorities` 中的项目相关的
+
+**完成标准**：每个活跃项目的 `下一步` 与 `Backlog` 均已读取并纳入候选，无遗漏（`20_Archive/Project_Migrations/` 旧任务不计入）。
 
 ### Step 5: 生成优先计划
 
 综合以上信息，将任务分为三个优先级：
 
-- **Must Do**：来自 Tasks 或项目“下一步”、有明确截止、阻塞他人工作、或用户明确要求的任务
+- **Must Do**：来自项目当前冲刺、有明确截止、阻塞他人工作、或用户明确要求的任务
 - **Should Do**：重要但不紧急、推进核心项目的事务
 - **Could Do**：低优先级、可以延后的任务
 
@@ -110,22 +115,23 @@ description: Generate today's prioritized plan based on daily notes, tasks, and 
 
 ### 晚上 (收尾)
 - 处理 Inbox（清空或分配任务）
-- 检查今日完成情况，记录到“今日记录”
+- 将执行结果记录到 `今日记录`
+- 回到 Tasks 或项目任务源更新正式状态
 - 为明天做准备
 
 ---
 
 ## Should Do (If Time Allows)
 
-- [ ] [{{项目}}] {{任务}} — {{来源}}
-- [ ] [{{项目}}] {{任务}} — {{来源}}
+- [{{项目}}] {{任务}} — {{来源}}
+- [{{项目}}] {{任务}} — {{来源}}
 
 ---
 
 ## Could Do (Backlog)
 
-- [ ] [{{项目}}] {{任务}} — {{来源}}
-- [ ] [{{项目}}] {{任务}} — {{来源}}
+- [{{项目}}] {{任务}} — {{来源}}
+- [{{项目}}] {{任务}} — {{来源}}
 
 ---
 
@@ -160,7 +166,7 @@ description: Generate today's prioritized plan based on daily notes, tasks, and 
 
 ## 优先级排序原则
 
-- **明确截止或阻塞项** > **项目与独立任务的下一步** > **Inbox 待处理项** > **随机想法**
+- **项目当前冲刺** > **Tasks 下一步** > **项目其他任务** > **以后可能**
 - **紧急且重要** > **重要不紧急** > **紧急不重要**
 - 如果用户今天有自己的计划安排，尊重并整合，而不是完全覆盖
 - 考虑用户的精力曲线：深度工作放在上午
@@ -170,12 +176,6 @@ description: Generate today's prioritized plan based on daily notes, tasks, and 
 ## 通用规则
 
 - **Always read AGENTS.md first** — 首先读取仓库导航规则和上下文
-- **Prefer focused retrieval over scanning everything blindly** — 按目录优先级精准检索，不要盲目扫描
-- **Use the vault structure as navigation** — 利用目录结构（Context/Projects/Knowledge/Daily）来定位信息
-- **Do not hallucinate missing context** — 如果文件或信息不存在，明确说明，不要编造
-- **If evidence is weak, say so** — 如果数据有限或证据不足，如实指出
-- **Default to read-only unless explicit confirmation is given** — 默认只读，仅获得明确确认后才写入
-- **Return structured output with headings** — 使用结构化输出，带清晰的标题层级
 
 ---
 
@@ -184,4 +184,5 @@ description: Generate today's prioritized plan based on daily notes, tasks, and 
 - **只读模式**：不要修改任何文件，仅生成计划
 - 明确指出哪些任务应该避免（分心、低价值）
 - 如果今日 Daily Note 不存在，可以建议用户创建
-- **Inbox 不是长期仓库**：提醒用户 Inbox 中的任务应该被处理（完成、移到 Tasks/项目、或删除）
+- **单一状态源**：计划中的 checkbox 状态不替代 Tasks 或项目源
+- **Inbox 不是长期仓库**：提醒用户 Inbox 中的任务应该被处理、归位或删除
