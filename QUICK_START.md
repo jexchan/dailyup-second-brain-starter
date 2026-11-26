@@ -2,6 +2,8 @@
 
 本文档一步步教你从零把这个 Vault 跑起来。
 
+> 不想手动敲命令？把 [`INSTALL_PROMPT.md`](./INSTALL_PROMPT.md) 里的提示词整段交给 AI agent（Codex / Claude Code / Cursor / DeepSeek），它会先问你几个关键选择（名称、路径、示例是否保留、个人信息），再自动完成安装与初始化。两条路径任选其一即可。
+
 ---
 
 ## 前置条件
