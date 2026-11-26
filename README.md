@@ -53,6 +53,8 @@
 
 ## 5 分钟快速上手
 
+> 不想手动敲命令？把 [`INSTALL_PROMPT.md`](./INSTALL_PROMPT.md) 里的提示词整段丢给 AI agent（Codex / Claude Code / Cursor / DeepSeek），它会先问你几个关键选择，再自动完成安装与初始化。
+
 详见 [`QUICK_START.md`](./QUICK_START.md)。简要流程：
 
 ```bash
