@@ -12,7 +12,7 @@
 
 - **8 个主目录的信息架构** — 系统规则 / 上下文 / 日记 / 项目 / 知识 / 参考 / 任务 / Bases
 - **22 种原子化卡片模板** — insight / book / mentalmodel / person / tool / quote …
-- **16 个开箱即用的 AI 技能（Skills）** — `/today`、`/digest`、`/weekly-review`、`/reading-coach`、`/card-creator` 等
+- **18 个开箱即用的 AI 技能（Skills）** — `/today`、`/digest`、`/weekly-review`、`/reading-coach`、`/card-creator` 等
 - **完整的 AI 协作规则** — CLAUDE.md + AGENTS.md 让任意支持该协议的 AI 编码工具立刻理解你的知识库
 - **Obsidian Bases 数据库视图** — Books、Persons、Resources、Opensource、Subscriptions
 - **清晰的写作规范、命名规范和任务管理规则**
@@ -118,6 +118,8 @@ cd my-brain
 | `random-thinking` | 跨主题随机抽卡做关联思考 | "给点灵感" |
 | `connect` | 连接两个主题，找出桥梁概念 | "连接 X 和 Y" |
 | `trace` | 追踪一个主题在 Vault 中的演化 | "追踪 X 的演化" |
+| `synthesis` | 把一个主题的分散材料综合成结构化综述 | "综合一下 X 这个主题" |
+| `knowledge-gap` | 诊断某个主题或项目还缺哪些材料 | "分析 X 还缺什么" |
 | `critical-check` | 对观点/证据/推理做建设性质疑与校验 | "质疑一下这个观点" |
 | `check-health` | 检查孤立卡片、失效链接、矛盾观点 | "检查知识库健康" |
 | `spaced-review` | 管理知识卡片间隔复习 | "今天该复习什么" |

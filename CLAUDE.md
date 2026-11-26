@@ -1,7 +1,7 @@
 ---
 description: System configuration for AI assistants working with this vault
 version: 1.0.0
-last_updated: 2026-07-23
+last_updated: 2026-11-27
 ---
 # CLAUDE.md
 
@@ -87,6 +87,10 @@ last_updated: 2026-07-23
 - `Tasks.md`：不属于具体项目、需要持续跟踪的任务
 
 项目任务保留在项目 `Project.md`；Daily Note 只记录当天的选择和执行结果。任务规划时同时读取 `Tasks.md`、相关项目和最近的 Daily Note。
+
+### `07_Bases/`
+这里存放 Obsidian Base 数据库视图（`.base` 文件）。
+需要全库视角聚合的内容（如书籍、人物、资源、开源项目、订阅）放在这里；只服务单一领域的视图嵌入对应子目录。
 
 ### `20_Archive/`（可选）
 如果用户添加了 `20_Archive/` 目录，这里存放归档资料。
