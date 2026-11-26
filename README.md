@@ -56,24 +56,35 @@
 详见 [`QUICK_START.md`](./QUICK_START.md)。简要流程：
 
 ```bash
-# 1. 用这个 repo 作为模板，在 GitHub 上创建你自己的 Vault
-#    (点击 "Use this template" 按钮)
-
-# 2. 克隆到本地
+# 1. 创建你自己的仓库（在 GitHub 页面点 "Use this template"）
 git clone https://github.com/<your-user>/<your-vault>.git my-brain
 cd my-brain
 
-# 3. 用 Obsidian 打开这个文件夹
+# 2. 用 Obsidian 打开这个文件夹
 #    Obsidian → Open folder as vault → 选择 my-brain/
 
-# 4. 填写你的个人上下文（2 个文件）
-#    编辑 01_Context/ 下的 About_Me / Current_Priorities
+# 3. 运行 /onboard 完成初始化（导览 + 按确认清理示例）
+#    在 AI 编码工具中输入：/onboard
 
-# 5. 安装 AI 编码工具（推荐 Codex / ZCode），跑第一个 Skill
-#    /session-brief   → 让 AI 读懂你的 Vault
-#    /today           → 生成今日计划
-#    /card-creator    → 创建你的第一张知识卡片
+# 4. 填写你的个人上下文（最关键，约 10 分钟）
+#    01_Context/About_Me.md           → 你是谁、长期方向、AI 协作偏好
+#    01_Context/Current_Priorities.md → 当前目标、重点、关键问题、暂时不做
+
+# 5. 创建你的第一张卡片
+#    /card-creator → 告诉它：「帮我建一张 insight 卡片：早上的写作比晚上更高效」
+
+# 6. 接入日常工作流
+#    /session-brief → 开新会话时让 AI 读懂你的 Vault
+#    /today         → 生成今日聚焦计划
+#    /closeday      → 每日收尾与复盘
+#    /weekly-review → 周度回顾与下周规划
 ```
+
+几点说明：
+
+- `/onboard` 会在你**明确确认后**才删除 `_EXAMPLE_*` 示例；想先看示例效果，直接跳过即可，之后再跑一次。
+- 第 4 步不做，后面所有技能的质量都会打折 — `About_Me.md` 和 `Current_Priorities.md` 是 AI 理解你的唯一入口。
+- 如果只想白嫖模板、不接 AI：前两步做完就能当普通 Obsidian 库用，只是用不上技能那部分价值。
 
 ---
 
