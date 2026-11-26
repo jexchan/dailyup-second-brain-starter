@@ -159,19 +159,14 @@ cd my-brain
 - [Obsidian](https://obsidian.md)（免费）
 - Git（用于版本控制和同步）
 
-**强烈推荐** — 才能发挥 Skills 的价值（作者常用的组合）：
+**Agent 推荐**：
 
-| 地区 | 编码工具 | 驱动模型 |
-|---|---|---|
-| 国外 | [Codex](https://developers.openai.com/codex/cli/) | GPT-5.5 |
-| 国内 | [ZCode](https://zcode.z.ai) | [GLM-5.2](https://z.ai/blog/glm-5.2) |
+- Codex
+- DeepSeek Harness
+- Workbuddy
 
-> 本模板基于 `AGENTS.md` / `CLAUDE.md` 通用协议，理论上任何支持该协议的 AI 编码工具（Claude Code、Cursor 等）都能接入；以上只是作者实测顺手的推荐。
+> 本模板基于 `AGENTS.md` / `CLAUDE.md` 通用协议，理论上任何支持该协议的 AI 编码工具（Claude Code、Cursor 等）都能接入。
 
-**Obsidian 插件**（Core 插件够用，可选增强）：
-- Templater — 动态模板变量
-- Dataview — 数据库式查询
-- Tasks — 任务管理
 
 ---
 
